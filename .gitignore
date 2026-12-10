@@ -1,0 +1,26 @@
+
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Audio files
+audio/original/*
+audio/processed/*
+!audio/original/.gitkeep
+!audio/processed/.gitkeep
+
+# Generated outputs
+outputs/*
+!outputs/.gitkeep
+
