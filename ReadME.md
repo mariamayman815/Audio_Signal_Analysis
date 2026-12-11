@@ -188,8 +188,3 @@ Audio files are used for testing signal processing operations, extracting audio 
 - Add more visualization and analysis capabilities.
 - Extend the project with additional audio processing techniques.
 
----
-
-## License
-
-This project is developed for educational and academic purposes.
