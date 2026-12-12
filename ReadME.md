@@ -12,7 +12,21 @@
 ![Spectrogram page](docs/screenshots/04-spectrogram.png)
 
 </div>
+> **Part of my speech recognition track.** This project builds the front end of an ASR system step by step: from raw audio to the Mel spectrograms and MFCC features that speech recognisers work with, then tests how well Whisper transcribes my own recordings.
+## Table of Contents
 
+- [Overview](#overview)
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Getting started](#getting-started)
+- [Using the app](#using-the-app)
+- [Processing pipeline](#processing-pipeline)
+- [Project structure](#project-structure)
+- [Command-line scripts](#command-line-scripts)
+- [Dataset format](#dataset-format)
+- [Roadmap](#roadmap)
+- [Tech stack](#tech-stack)
+- [Notes](#notes)
 ---
 
 ## Overview
