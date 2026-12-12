@@ -1,7 +1,5 @@
 from __future__ import annotations
-
 from pathlib import Path
-
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QKeySequence, QPixmap, QShortcut
 from PySide6.QtWidgets import (QButtonGroup, QFileDialog, QFrame, QHBoxLayout, QLabel,
@@ -24,7 +22,7 @@ NAV = [
 ]
 TONES = {"ok": P["green"], "warn": P["amber"], "err": P["red"], "info": P["cyan"], "": P["muted"]}
 
-
+# for now 
 class EmptyState(QWidget):
     def __init__(self, on_open) -> None:
         super().__init__()
@@ -175,7 +173,7 @@ class MainWindow(QMainWindow):
         self.play_btn.clicked.connect(self.toggle_play)
         return bar
 
-    # ---------------------------------------------------------------- behaviour -----
+    # --------------- behaviour --------------
     def _show_page(self, i: int) -> None:
         self._current = i
         self._update_view()
@@ -204,7 +202,7 @@ class MainWindow(QMainWindow):
         try:
             self.player.stop()
             self.model.load(path)
-        except Exception as err:  # noqa: BLE001
+        except Exception as err:  
             self.fail("Could not open the file", str(err))
             return
         if not quiet:
@@ -239,7 +237,7 @@ class MainWindow(QMainWindow):
         if self.model.has_audio and seconds > 0:
             self.time_label.setText(f"{seconds:.2f} / {self.model.duration:.2f} s")
 
-    # ---------------------------------------------------------------- services ------
+    # -------------- services ------------
     def say(self, message: str, tone: str = "") -> None:
         self.status_msg.setText(message)
         self.status_msg.setStyleSheet(f"color: {TONES.get(tone, P['muted'])};")
@@ -261,18 +259,18 @@ class MainWindow(QMainWindow):
         job.start()
         return job
 
-    # ---------------------------------------------------------------- drag & drop ---
-    def dragEnterEvent(self, event) -> None:  # noqa: N802
+    # ---------------- drag & drop ---------------
+    def dragEnterEvent(self, event) -> None:  
         if event.mimeData().hasUrls():
             event.acceptProposedAction()
 
-    def dropEvent(self, event) -> None:  # noqa: N802
+    def dropEvent(self, event) -> None:  
         for url in event.mimeData().urls():
             if url.isLocalFile():
                 self.open_audio(url.toLocalFile())
                 break
 
-    def closeEvent(self, event) -> None:  # noqa: N802
+    def closeEvent(self, event) -> None:  
         self.player.stop()
         for job in list(self.jobs):
             job.wait(2000)
