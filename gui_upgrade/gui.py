@@ -1,6 +1,5 @@
 
-"""Audio Signal Analysis: desktop app. Run with: python gui.py"""
-
+#Audio Signal Analysis: desktop app. Run with: python gui.py
 import os
 import sys
 from pathlib import Path
@@ -32,3 +31,6 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+#Doneeeee finally
