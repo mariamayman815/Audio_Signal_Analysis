@@ -34,7 +34,7 @@ A dark-themed desktop app (`gui.py`) sits on top of those modules. Every paramet
 | **Speech recognition** | Whisper transcription, word error rate with a colour-coded word alignment |
 | **Dataset tools** | Browse `metadata.csv`, evaluate the whole set, export MFCC features to `.npz` |
 
-## Screenshots
+## Preview
 
 <table>
   <tr>
@@ -181,7 +181,7 @@ The exported `outputs/speech_dataset.npz` contains three arrays: `features` (one
 
 ## Tech stack
 
-NumPy · SciPy · matplotlib · SoundFile · PySide6 (Qt) · OpenAI Whisper
+Speech Recognition(OpenAI Whisper) . NumPy · SciPy · matplotlib · SoundFile · PySide6 (Qt) 
 
 ## Notes
 
