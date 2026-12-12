@@ -12,13 +12,16 @@
 ![Spectrogram page](docs/screenshots/04-spectrogram.png)
 
 </div>
+
 > Part of my speech recognition track.
+
 ---
+
 ## Table of Contents
 
 - [Overview](#overview)
 - [Features](#features)
-- [Screenshots](#screenshots)
+- [Preview](#preview)
 - [Getting started](#getting-started)
 - [Using the app](#using-the-app)
 - [Processing pipeline](#processing-pipeline)
@@ -28,8 +31,8 @@
 - [Roadmap](#roadmap)
 - [Tech stack](#tech-stack)
 - [Notes](#notes)
----
 
+---
 ## Overview
 
 This project builds the core of an audio and speech-processing pipeline **from first principles**: loading a recording, moving it into the frequency domain, filtering it, cutting it into frames, and turning it into the Mel-frequency features that speech recognisers use. The DSP is written with NumPy/SciPy in `src/` rather than hidden behind a library, so each stage can be read, tested and inspected.
