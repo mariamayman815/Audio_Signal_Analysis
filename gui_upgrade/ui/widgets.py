@@ -1,15 +1,12 @@
-"""Reusable widgets: cards, stat tiles, segmented control, sliders, matplotlib canvas."""
+#Reusable widgets: cards, stat tiles, segmented control, sliders, matplotlib canvas.
 from __future__ import annotations
-
 import numpy as np
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg, NavigationToolbar2QT
 from matplotlib.figure import Figure
 from PySide6.QtCore import QSize, Qt, Signal
 from PySide6.QtWidgets import (QButtonGroup, QFrame, QHBoxLayout, QLabel, QPushButton,
                                QSlider, QVBoxLayout, QWidget)
-
 from .theme import P
-
 
 def repolish(w: QWidget) -> None:
     w.style().unpolish(w)
@@ -47,7 +44,7 @@ class Chip(QLabel):
 
 
 class Card(QFrame):
-    """Rounded surface with an optional title/subtitle. Put content in `.body`."""
+    #Rounded surface with an optional title/subtitle. Put content in `.body`.
 
     def __init__(self, title: str = "", subtitle: str = "", margins=(16, 14, 16, 16)) -> None:
         super().__init__()
@@ -129,7 +126,7 @@ class Segmented(QWidget):
 
 
 class SliderRow(QWidget):
-    """Label + live value on the first line, slider on the second."""
+    #Label + live value on the first line, slider on the second.
     valueChanged = Signal(float)
 
     def __init__(self, text: str, lo: float, hi: float, value: float, step: float = 1,
@@ -190,7 +187,7 @@ class _Toolbar(NavigationToolbar2QT):
 
 
 class PlotCanvas(QWidget):
-    """Matplotlib figure in a Qt widget with a slim pan/zoom/save toolbar."""
+    #Matplotlib figure in a Qt widget with a slim pan/zoom/save toolbar.
 
     def __init__(self, toolbar: bool = True, min_height: int = 140) -> None:
         super().__init__()
@@ -225,10 +222,10 @@ class PlotCanvas(QWidget):
         self.canvas.draw_idle()
 
 
-# ---- plotting helpers ------------------------------------------------------------
+# -------- plotting helpers ----------
 
 def envelope(x: np.ndarray, bins: int = 6000):
-    """Min/max envelope so long signals stay fast to draw."""
+    # Min/max envelope so long signals stay fast to draw.
     n = len(x)
     if n <= bins * 2:
         return np.arange(n), x, x
@@ -252,3 +249,6 @@ def style_cbar(cb, text: str) -> None:
     cb.set_label(text, color=P["muted"], fontsize=8.5)
     cb.outline.set_edgecolor(P["line2"])
     cb.ax.tick_params(colors=P["muted"], labelsize=8)
+
+
+#doneeee 
